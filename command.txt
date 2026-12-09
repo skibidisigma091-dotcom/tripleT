@@ -1,4 +1,4 @@
 powershell -ExecutionPolicy Bypass -File "FILEPATHTHATYOUCOPIED"
 
-for 
-pip install pynput pywin32
+
+py -m pip install pynput pywin32
